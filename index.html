@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>My Workout Routine</title>
+<style>
+:root {
+  --bg: #f0efe9;
+  --card: #ffffff;
+  --surface: #f9f9f7;
+  --border: #e5e7eb;
+  --text: #111827;
+  --muted: #6b7280;
+  --hint: #9ca3af;
+  --nav-active-bg: #111827;
+  --nav-active-text: #ffffff;
+  --chip-bg: #f3f3f0;
+  --chip-text: #374151;
+
+  --blue-bg: #dbeafe; --blue-text: #1e40af;
+  --green-bg: #dcfce7; --green-text: #166534;
+  --yellow-bg: #fef9c3; --yellow-text: #854d0e;
+  --red-bg: #fee2e2; --red-text: #991b1b;
+  --purple-bg: #ede9fe; --purple-text: #5b21b6;
+
+  --wt-bg: #f0fdf4; --wt-text: #15803d; --wt-border: #bbf7d0;
+  --wt-empty-bg: #f5f5f0; --wt-empty-text: #9ca3af; --wt-empty-border: #e5e7eb;
+
+  --aim-green-bg: #f0fdf4; --aim-green-text: #15803d; --aim-green-border: #bbf7d0;
+  --aim-yellow-bg: #fefce8; --aim-yellow-text: #854d0e; --aim-yellow-border: #fde68a;
+  --aim-red-bg: #fef2f2; --aim-red-text: #991b1b; --aim-red-border: #fecaca;
+  --aim-gray-bg: #f3f3f0; --aim-gray-text: #6b7280; --aim-gray-border: #e5e7eb;
+
+  --note-bg: #fffbeb; --note-text: #78350f; --note-border: #fde68a;
+  --storage-bg: #eff6ff; --storage-text: #1d4ed8; --storage-border: #bfdbfe;
+  --next-box-bg: #f0fdf4; --next-box-border: #bbf7d0;
+  --toast-bg: #111827; --toast-text: #ffffff;
+  --clear-btn-hover-border: #dc2626; --clear-btn-hover-text: #dc2626;
+  --input-focus: #3b82f6;
+  --banner-border: #dc2626; --banner-title: #dc2626;
+  --gym-border: #3b82f6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f0f;
+    --card: #1c1c1e;
+    --surface: #161616;
+    --border: #2d2d2d;
+    --text: #f3f3f0;
+    --muted: #9ca3af;
+    --hint: #6b7280;
+    --nav-active-bg: #f3f3f0;
+    --nav-active-text: #111827;
+    --chip-bg: #2a2a2a;
+    --chip-text: #d1d5db;
+
+    --blue-bg: #172554; --blue-text: #93c5fd;
+    --green-bg: #052e16; --green-text: #86efac;
+    --yellow-bg: #422006; --yellow-text: #fcd34d;
+    --red-bg: #450a0a; --red-text: #fca5a5;
+    --purple-bg: #2e1065; --purple-text: #c4b5fd;
+
+    --wt-bg: #052e16; --wt-text: #86efac; --wt-border: #166534;
+    --wt-empty-bg: #2a2a2a; --wt-empty-text: #6b7280; --wt-empty-border: #3d3d3d;
+
+    --aim-green-bg: #052e16; --aim-green-text: #86efac; --aim-green-border: #166534;
+    --aim-yellow-bg: #422006; --aim-yellow-text: #fcd34d; --aim-yellow-border: #92400e;
+    --aim-red-bg: #450a0a; --aim-red-text: #fca5a5; --aim-red-border: #7f1d1d;
+    --aim-gray-bg: #2a2a2a; --aim-gray-text: #9ca3af; --aim-gray-border: #3d3d3d;
+
+    --note-bg: #422006; --note-text: #fcd34d; --note-border: #92400e;
+    --storage-bg: #172554; --storage-text: #93c5fd; --storage-border: #1e3a8a;
+    --next-box-bg: #052e16; --next-box-border: #166534;
+    --toast-bg: #f3f3f0; --toast-text: #111827;
+    --clear-btn-hover-border: #f87171; --clear-btn-hover-text: #f87171;
+    --input-focus: #60a5fa;
+    --banner-border: #ef4444; --banner-title: #ef4444;
+    --gym-border: #60a5fa;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 12px 12px env(safe-area-inset-bottom, 12px);
+  max-width: 680px;
+  margin: 0 auto;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 20px; }
+.nav-btn {
+  padding: 12px 16px; border-radius: 8px; border: 1.5px solid var(--border);
+  background: var(--card); font-size: 15px; font-weight: 500; cursor: pointer;
+  color: var(--muted); text-align: center; transition: all 0.15s; min-height: 44px;
+}
+.nav-btn.active { background: var(--nav-active-bg); color: var(--nav-active-text); border-color: var(--nav-active-bg); }
+.page { display: none; }
+.page.active { display: block; }
+
+h1 { font-size: 22px; font-weight: 700; margin-bottom: 3px; color: var(--text); }
+.subtitle { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+
+.badges { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
+.badge { border-radius: 8px; padding: 11px 13px; }
+.badge-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+.badge-val { font-size: 13px; font-weight: 600; }
+.b-blue { background: var(--blue-bg); } .b-blue .badge-lbl, .b-blue .badge-val { color: var(--blue-text); }
+.b-green { background: var(--green-bg); } .b-green .badge-lbl, .b-green .badge-val { color: var(--green-text); }
+.b-yellow { background: var(--yellow-bg); } .b-yellow .badge-lbl, .b-yellow .badge-val { color: var(--yellow-text); }
+.b-red { background: var(--red-bg); } .b-red .badge-lbl, .b-red .badge-val { color: var(--red-text); }
+
+.week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 18px; }
+.day-card { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 7px 3px; text-align: center; }
+.day-card.gym { border: 2px solid var(--gym-border); }
+.day-name { font-size: 10px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.dtag { font-size: 9px; margin: 1px 0; line-height: 1.3; }
+.t-run { color: #3b82f6; } .t-bike { color: #22c55e; }
+.t-push { color: #3b82f6; font-weight: 700; } .t-pull { color: #22c55e; font-weight: 700; }
+.t-legs { color: #f59e0b; font-weight: 700; } .t-shld { color: #a78bfa; font-weight: 700; }
+.t-core { color: #f87171; } .t-rest { color: var(--hint); }
+
+.daily-banner {
+  background: var(--card); border: 1px solid var(--border);
+  border-left: 4px solid var(--banner-border);
+  border-radius: 12px; padding: 13px 15px; margin-bottom: 18px;
+}
+.daily-banner h3 { font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--banner-title); }
+.daily-banner p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+.day-section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+.day-hdr { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; row-gap: 4px; }
+.pill { font-size: 11px; font-weight: 700; padding: 4px 11px; border-radius: 20px; white-space: nowrap; }
+.p-blue { background: var(--blue-bg); color: var(--blue-text); }
+.p-green { background: var(--green-bg); color: var(--green-text); }
+.p-yellow { background: var(--yellow-bg); color: var(--yellow-text); }
+.p-purple { background: var(--purple-bg); color: var(--purple-text); }
+.p-red { background: var(--red-bg); color: var(--red-text); }
+.day-title { font-size: 14px; font-weight: 700; flex: 1; min-width: 0; color: var(--text); }
+.day-timing { font-size: 12px; color: var(--hint); white-space: nowrap; }
+
+.ex-row { padding: 11px 14px; border-top: 1px solid var(--border); }
+.ex-row:nth-child(even) { background: var(--surface); }
+.ex-top { display: flex; align-items: flex-start; gap: 8px; }
+.ex-num { font-size: 12px; color: var(--hint); min-width: 18px; padding-top: 2px; }
+.ex-info { flex: 1; min-width: 0; }
+.ex-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.ex-note { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.ex-meta { display: flex; align-items: center; gap: 8px; margin-top: 7px; margin-left: 26px; flex-wrap: wrap; }
+.ex-chip { font-size: 12px; color: var(--chip-text); background: var(--chip-bg); padding: 3px 9px; border-radius: 20px; white-space: nowrap; }
+.ex-chip strong { color: var(--text); font-weight: 600; }
+.wt-badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; background: var(--wt-bg); color: var(--wt-text); border: 1px solid var(--wt-border); white-space: nowrap; }
+.wt-badge.empty { background: var(--wt-empty-bg); color: var(--wt-empty-text); border-color: var(--wt-empty-border); font-weight: 400; }
+
+.rest-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 15px; margin-bottom: 18px; }
+.rest-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+.rest-row { display: flex; justify-content: space-between; align-items: flex-start; font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--border); gap: 12px; }
+.rest-row:last-child { border-bottom: none; }
+.rest-lbl { color: var(--muted); flex: 1; line-height: 1.4; }
+.rest-val { color: var(--text); font-weight: 700; white-space: nowrap; font-size: 12px; }
+.note-box { background: var(--note-bg); border: 1px solid var(--note-border); border-radius: 12px; padding: 13px 15px; margin-bottom: 18px; font-size: 13px; color: var(--note-text); line-height: 1.6; }
+
+.tracker-intro { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+.storage-note { background: var(--storage-bg); border: 1px solid var(--storage-border); border-radius: 8px; padding: 11px 14px; margin-bottom: 18px; font-size: 12px; color: var(--storage-text); line-height: 1.6; }
+
+.tracker-section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+.tracker-day-hdr { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--border); background: var(--surface); }
+
+.t-ex-card { padding: 13px 14px; border-top: 1px solid var(--border); }
+.t-ex-card:nth-child(even) { background: var(--surface); }
+.t-ex-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; color: var(--text); }
+.t-ex-inc { font-size: 11px; color: var(--hint); margin-bottom: 10px; }
+.t-ex-controls { display: grid; grid-template-columns: 1fr 1fr 44px; gap: 8px; align-items: end; }
+.t-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--hint); margin-bottom: 4px; }
+.t-input {
+  width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+  border-radius: 8px; font-size: 15px; font-family: inherit; text-align: center;
+  background: var(--card); color: var(--text);
+  transition: border-color 0.15s; outline: none; min-height: 44px;
+  -webkit-appearance: none; appearance: none;
+}
+.t-input:focus { border-color: var(--input-focus); }
+.t-next-box {
+  border: 1.5px solid var(--next-box-border); border-radius: 8px; padding: 10px 8px;
+  text-align: center; background: var(--next-box-bg); min-height: 44px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.t-next-val { font-size: 15px; font-weight: 700; color: var(--wt-text); }
+.t-next-val.empty { font-size: 14px; color: var(--hint); font-weight: 400; }
+.save-btn {
+  background: var(--nav-active-bg); color: var(--nav-active-text); border: none;
+  border-radius: 8px; width: 44px; height: 44px; font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+.save-btn:active { opacity: 0.7; transform: scale(0.95); }
+
+.t-date-row { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.t-date-label { font-size: 11px; color: var(--muted); }
+.date-input {
+  border: 1.5px solid var(--border); border-radius: 8px; padding: 6px 10px;
+  font-size: 13px; font-family: inherit; background: var(--card); color: var(--text);
+  outline: none; min-height: 36px;
+  color-scheme: light dark;
+}
+.date-input:focus { border-color: var(--input-focus); }
+.aim-badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+.aim-green  { background: var(--aim-green-bg);  color: var(--aim-green-text);  border: 1px solid var(--aim-green-border); }
+.aim-yellow { background: var(--aim-yellow-bg); color: var(--aim-yellow-text); border: 1px solid var(--aim-yellow-border); }
+.aim-red    { background: var(--aim-red-bg);    color: var(--aim-red-text);    border: 1px solid var(--aim-red-border); }
+.aim-gray   { background: var(--aim-gray-bg);   color: var(--aim-gray-text);   border: 1px solid var(--aim-gray-border); }
+
+.progress-note { font-size: 11px; color: var(--hint); text-align: center; padding: 10px 14px; border-top: 1px solid var(--border); }
+.clear-btn {
+  background: none; border: 1px solid var(--border); color: var(--muted);
+  border-radius: 8px; padding: 12px 18px; font-size: 14px; cursor: pointer;
+  display: block; width: 100%; margin-bottom: 20px; min-height: 44px;
+  transition: border-color 0.15s, color 0.15s;
+}
+.clear-btn:active { border-color: var(--clear-btn-hover-border); color: var(--clear-btn-hover-text); }
+
+.toast {
+  position: fixed; bottom: max(24px, env(safe-area-inset-bottom, 24px));
+  left: 50%; transform: translateX(-50%);
+  background: var(--toast-bg); color: var(--toast-text);
+  padding: 11px 22px; border-radius: 22px; font-size: 14px; font-weight: 600;
+  opacity: 0; transition: opacity 0.25s; pointer-events: none; z-index: 999; white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showPage('routine',this)">Routine</button>
+  <button class="nav-btn" onclick="showPage('tracker',this)">Weight Tracker</button>
+</div>
+
+<!-- ==================== ROUTINE PAGE ==================== -->
+<div id="page-routine" class="page active">
+  <h1>My Workout Routine</h1>
+  <p class="subtitle">Planet Fitness · 4 days/week · Push / Pull / Legs / Shoulders+Arms</p>
+
+  <div class="badges">
+    <div class="badge b-blue"><div class="badge-lbl">Goal</div><div class="badge-val">Lean out + get stronger</div></div>
+    <div class="badge b-green"><div class="badge-lbl">Split</div><div class="badge-val">Push / Pull / Legs / Shldrs</div></div>
+    <div class="badge b-yellow"><div class="badge-lbl">Lift days</div><div class="badge-val">4x per week</div></div>
+    <div class="badge b-red"><div class="badge-lbl">Core + pushups</div><div class="badge-val">Every single day</div></div>
+  </div>
+
+  <div class="week-grid">
+    <div class="day-card gym"><div class="day-name">Mon</div><div class="dtag t-run">Run</div><div class="dtag t-push">Push</div><div class="dtag t-core">Core</div></div>
+    <div class="day-card gym"><div class="day-name">Tue</div><div class="dtag t-bike">Bike</div><div class="dtag t-pull">Pull</div><div class="dtag t-core">Core</div></div>
+    <div class="day-card"><div class="day-name">Wed</div><div class="dtag t-run">Run</div><div class="dtag t-rest">Walk</div><div class="dtag t-core">Core</div></div>
+    <div class="day-card gym"><div class="day-name">Thu</div><div class="dtag t-bike">Bike</div><div class="dtag t-legs">Legs</div><div class="dtag t-core">Core</div></div>
+    <div class="day-card"><div class="day-name">Fri</div><div class="dtag t-run">Run</div><div class="dtag t-rest">Walk</div><div class="dtag t-core">Core</div></div>
+    <div class="day-card gym"><div class="day-name">Sat</div><div class="dtag t-bike">Bike</div><div class="dtag t-shld">Shldrs</div><div class="dtag t-core">Core</div></div>
+    <div class="day-card"><div class="day-name">Sun</div><div class="dtag t-rest">Walk</div><div class="dtag t-rest">Rest</div><div class="dtag t-core">Core</div></div>
+  </div>
+
+  <div class="daily-banner">
+    <h3>Daily warmup — every gym session (mats first)</h3>
+    <p>Wide pushups 3×20 &nbsp;·&nbsp; Regular pushups 3×20 &nbsp;·&nbsp; Diamond pushups 3×10 &nbsp;·&nbsp; Dips 3 sets</p>
+  </div>
+
+  <!-- PUSH -->
+  <div class="day-section">
+    <div class="day-hdr"><span class="pill p-blue">Monday</span><span class="day-title">Push day — chest, shoulders, triceps</span><span class="day-timing">After run</span></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">1</span><div class="ex-info"><div class="ex-name">Chest press machine</div><div class="ex-note">Increase weight each set</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>4</strong> sets</span><span class="ex-chip"><strong>10,8,8,6</strong> reps</span><span class="wt-badge empty" id="w-chest_press_machine">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">2</span><div class="ex-info"><div class="ex-name">Incline dumbbell press</div><div class="ex-note">Upper chest focus</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>10</strong> reps</span><span class="wt-badge empty" id="w-incline_db_press">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">3</span><div class="ex-info"><div class="ex-name">Dumbbell overhead press</div><div class="ex-note">Seated or standing</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>10,8,8</strong> reps</span><span class="wt-badge empty" id="w-db_ohp_mon">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">4</span><div class="ex-info"><div class="ex-name">Dumbbell lateral raises</div><div class="ex-note">Slow and controlled</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>12–15</strong> reps</span><span class="wt-badge empty" id="w-lat_raise_mon">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">5</span><div class="ex-info"><div class="ex-name">Overhead tricep extension</div><div class="ex-note">Dumbbell, one or two hands</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>12</strong> reps</span><span class="wt-badge empty" id="w-tri_ext_mon">—</span></div></div>
+  </div>
+
+  <!-- PULL -->
+  <div class="day-section">
+    <div class="day-hdr"><span class="pill p-green">Tuesday</span><span class="day-title">Pull day — back, biceps</span><span class="day-timing">After bike</span></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">1</span><div class="ex-info"><div class="ex-name">Pull-ups</div><div class="ex-note">Bodyweight, full range</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>4</strong> sets</span><span class="ex-chip"><strong>8–10</strong> reps</span><span class="wt-badge empty" id="w-pullups">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">2</span><div class="ex-info"><div class="ex-name">Bent over dumbbell row</div><div class="ex-note">50s, increase each set</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>4</strong> sets</span><span class="ex-chip"><strong>10,8,8,6</strong> reps</span><span class="wt-badge empty" id="w-db_row">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">3</span><div class="ex-info"><div class="ex-name">Lat pulldown</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>10</strong> reps</span><span class="wt-badge empty" id="w-lat_pulldown">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">4</span><div class="ex-info"><div class="ex-name">Seated row</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>10</strong> reps</span><span class="wt-badge empty" id="w-seated_row">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">5</span><div class="ex-info"><div class="ex-name">Rear delt fly machine</div><div class="ex-note">Worth the wait — shoulder health</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>15</strong> reps</span><span class="wt-badge empty" id="w-rear_delt">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">6</span><div class="ex-info"><div class="ex-name">Dumbbell bicep curl</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>10</strong> reps</span><span class="wt-badge empty" id="w-bicep_curl">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">7</span><div class="ex-info"><div class="ex-name">Hammer curl</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>2</strong> sets</span><span class="ex-chip"><strong>12</strong> reps</span><span class="wt-badge empty" id="w-hammer_curl">—</span></div></div>
+  </div>
+
+  <!-- LEGS -->
+  <div class="day-section">
+    <div class="day-hdr"><span class="pill p-yellow">Thursday</span><span class="day-title">Legs day — quads, hamstrings, glutes, calves</span><span class="day-timing">After bike</span></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">1</span><div class="ex-info"><div class="ex-name">Leg press</div><div class="ex-note">Increase weight each set</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>4</strong> sets</span><span class="ex-chip"><strong>12,10,10,8</strong> reps</span><span class="wt-badge empty" id="w-leg_press">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">2</span><div class="ex-info"><div class="ex-name">Dumbbell Romanian deadlift</div><div class="ex-note">Start 30–35s, hamstrings + glutes</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>10</strong> reps</span><span class="wt-badge empty" id="w-rdl">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">3</span><div class="ex-info"><div class="ex-name">Dumbbell walking lunges</div><div class="ex-note">Bodyweight fine to start</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>12/leg</strong></span><span class="wt-badge empty" id="w-lunges">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">4</span><div class="ex-info"><div class="ex-name">Leg curl machine</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>12</strong> reps</span><span class="wt-badge empty" id="w-leg_curl">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">5</span><div class="ex-info"><div class="ex-name">Lower back machine</div><div class="ex-note">Seated, lean back each rep</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>12</strong> reps</span><span class="wt-badge empty" id="w-lower_back">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">6</span><div class="ex-info"><div class="ex-name">Standing calf raise</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>4</strong> sets</span><span class="ex-chip"><strong>15</strong> reps</span><span class="wt-badge empty" id="w-calf_raise">—</span></div></div>
+  </div>
+
+  <!-- SHOULDERS -->
+  <div class="day-section">
+    <div class="day-hdr"><span class="pill p-purple">Saturday</span><span class="day-title">Shoulders + arms day</span><span class="day-timing">After bike</span></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">1</span><div class="ex-info"><div class="ex-name">Dumbbell overhead press</div><div class="ex-note">Seated, heavier than Monday</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>4</strong> sets</span><span class="ex-chip"><strong>10,8,8,6</strong> reps</span><span class="wt-badge empty" id="w-db_ohp_sat">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">2</span><div class="ex-info"><div class="ex-name">Lateral raises</div><div class="ex-note">Slow and controlled</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>4</strong> sets</span><span class="ex-chip"><strong>12–15</strong> reps</span><span class="wt-badge empty" id="w-lat_raise_sat">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">3</span><div class="ex-info"><div class="ex-name">Face pulls</div><div class="ex-note">Rear delt + shoulder health</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>15</strong> reps</span><span class="wt-badge empty" id="w-face_pulls">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">4</span><div class="ex-info"><div class="ex-name">Dumbbell bicep curl</div><div class="ex-note">Superset with hammer curl</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>10</strong> reps</span><span class="wt-badge empty" id="w-bicep_sat">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">5</span><div class="ex-info"><div class="ex-name">Hammer curl</div><div class="ex-note">Superset, 90 sec rest after pair</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>12</strong> reps</span><span class="wt-badge empty" id="w-hammer_sat">—</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">6</span><div class="ex-info"><div class="ex-name">Overhead tricep extension</div><div class="ex-note">Dumbbell</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>12</strong> reps</span><span class="wt-badge empty" id="w-tri_sat">—</span></div></div>
+  </div>
+
+  <!-- CORE -->
+  <div class="day-section">
+    <div class="day-hdr"><span class="pill p-red">Every day</span><span class="day-title">Daily core — 7–10 min</span><span class="day-timing">Anytime</span></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">1</span><div class="ex-info"><div class="ex-name">Plank</div><div class="ex-note">Elbows or hands</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>45–60s</strong></span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">2</span><div class="ex-info"><div class="ex-name">Dead bug</div><div class="ex-note">Slow and controlled</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>8/side</strong></span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">3</span><div class="ex-info"><div class="ex-name">Bicycle crunches</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>3</strong> sets</span><span class="ex-chip"><strong>20</strong> reps</span></div></div>
+    <div class="ex-row"><div class="ex-top"><span class="ex-num">4</span><div class="ex-info"><div class="ex-name">Hollow body hold</div><div class="ex-note">Full core compression</div></div></div><div class="ex-meta"><span class="ex-chip"><strong>2</strong> sets</span><span class="ex-chip"><strong>30s</strong></span></div></div>
+  </div>
+
+  <div class="rest-card">
+    <h3>Rest periods</h3>
+    <div class="rest-row"><span class="rest-lbl">Heavy compound (chest press, overhead press, rows, leg press)</span><span class="rest-val">2–3 min</span></div>
+    <div class="rest-row"><span class="rest-lbl">Isolation work (curls, raises, triceps, calf raises)</span><span class="rest-val">60–90 sec</span></div>
+    <div class="rest-row"><span class="rest-lbl">Supersets (curl + hammer curl Saturday)</span><span class="rest-val">None between, 90 sec after</span></div>
+    <div class="rest-row"><span class="rest-lbl">Core circuit</span><span class="rest-val">30–45 sec</span></div>
+  </div>
+
+  <div class="note-box">
+    <strong>RDL note:</strong> Start dumbbell Romanian deadlifts at 30–35 lbs. Hinge at the hips, soft bend in the knees, keep dumbbells close to your legs the whole way down.<br><br>
+    <strong>Face pulls note:</strong> Keep the weight light. Pull toward your forehead with elbows high and squeeze at the end of each rep.
+  </div>
+</div>
+
+<!-- ==================== TRACKER PAGE ==================== -->
+<div id="page-tracker" class="page">
+  <h1>Weight Tracker</h1>
+  <p class="subtitle">Log your weights · Track when to increase</p>
+  <p class="tracker-intro">Enter your current working weight and the date you last increased it. Tap ✓ to save. The routine page shows your live weights, and this page tells you when to aim for the next increase.</p>
+  <div class="storage-note">
+    <strong>iPhone:</strong> Save to Files app and always open with Safari — data saves permanently.<br>
+    <strong>Desktop:</strong> Save the .html file anywhere and open in Chrome or Safari.
+  </div>
+  <div id="tracker-content"></div>
+  <button class="clear-btn" onclick="clearAll()">Reset all weights and dates</button>
+</div>
+
+<div class="toast" id="toast">Saved ✓</div>
+
+<script>
+const EXERCISES = [
+  { day:'Monday · Push', pill:'p-blue', items:[
+    { key:'chest_press_machine', name:'Chest press machine',     inc:5,   unit:'lbs' },
+    { key:'incline_db_press',    name:'Incline dumbbell press',  inc:5,   unit:'lbs' },
+    { key:'db_ohp_mon',          name:'Dumbbell overhead press', inc:2.5, unit:'lbs' },
+    { key:'lat_raise_mon',       name:'Lateral raises',          inc:2.5, unit:'lbs' },
+    { key:'tri_ext_mon',         name:'Overhead tricep ext.',    inc:2.5, unit:'lbs' },
+  ]},
+  { day:'Tuesday · Pull', pill:'p-green', items:[
+    { key:'pullups',             name:'Pull-ups',                inc:1,   unit:'rep' },
+    { key:'db_row',              name:'Bent over dumbbell row',  inc:5,   unit:'lbs' },
+    { key:'lat_pulldown',        name:'Lat pulldown',            inc:5,   unit:'lbs' },
+    { key:'seated_row',          name:'Seated row',              inc:5,   unit:'lbs' },
+    { key:'rear_delt',           name:'Rear delt fly machine',   inc:2.5, unit:'lbs' },
+    { key:'bicep_curl',          name:'Dumbbell bicep curl',     inc:2.5, unit:'lbs' },
+    { key:'hammer_curl',         name:'Hammer curl',             inc:2.5, unit:'lbs' },
+  ]},
+  { day:'Thursday · Legs', pill:'p-yellow', items:[
+    { key:'leg_press',           name:'Leg press',               inc:10,  unit:'lbs' },
+    { key:'rdl',                 name:'Dumbbell Romanian DL',    inc:5,   unit:'lbs' },
+    { key:'lunges',              name:'Walking lunges',          inc:5,   unit:'lbs' },
+    { key:'leg_curl',            name:'Leg curl machine',        inc:5,   unit:'lbs' },
+    { key:'lower_back',          name:'Lower back machine',      inc:5,   unit:'lbs' },
+    { key:'calf_raise',          name:'Standing calf raise',     inc:5,   unit:'lbs' },
+  ]},
+  { day:'Saturday · Shoulders + Arms', pill:'p-purple', items:[
+    { key:'db_ohp_sat',          name:'Dumbbell overhead press', inc:2.5, unit:'lbs' },
+    { key:'lat_raise_sat',       name:'Lateral raises',          inc:2.5, unit:'lbs' },
+    { key:'face_pulls',          name:'Face pulls',              inc:2.5, unit:'lbs' },
+    { key:'bicep_sat',           name:'Bicep curl',              inc:2.5, unit:'lbs' },
+    { key:'hammer_sat',          name:'Hammer curl',             inc:2.5, unit:'lbs' },
+    { key:'tri_sat',             name:'Overhead tricep ext.',    inc:2.5, unit:'lbs' },
+  ]}
+];
+
+function incLabel(ex) {
+  if (ex.unit === 'rep') return '+1 rep per set target';
+  return '+' + ex.inc + ' lbs per increase';
+}
+
+function computeNext(val, inc, unit) {
+  const n = parseFloat(val);
+  if (isNaN(n)) return '';
+  return unit === 'rep' ? (n + inc) + ' reps' : (n + inc) + ' lbs';
+}
+
+function computeAim(dateStr) {
+  if (!dateStr) return { cls:'aim-gray', text:'Set a date ↑' };
+  const last = new Date(dateStr + 'T12:00:00');
+  const aim  = new Date(last); aim.setDate(aim.getDate() + 21);
+  const today = new Date(); today.setHours(12,0,0,0);
+  const diff  = Math.round((aim - today) / 86400000);
+  const label = aim.toLocaleDateString('en-US', { month:'short', day:'numeric' });
+  if (diff > 7)  return { cls:'aim-green',  text:'Aim by ' + label };
+  if (diff >= 0) return { cls:'aim-yellow', text:'Due ' + label };
+  return { cls:'aim-red', text:'Overdue — increase now' };
+}
+
+function buildTracker() {
+  const container = document.getElementById('tracker-content');
+  container.innerHTML = '';
+  EXERCISES.forEach(section => {
+    const sec = document.createElement('div');
+    sec.className = 'tracker-section';
+    let html = `<div class="tracker-day-hdr"><span class="pill ${section.pill}">${section.day}</span></div>`;
+    section.items.forEach(ex => {
+      const saved   = localStorage.getItem('wt_' + ex.key) || '';
+      const dateVal = localStorage.getItem('dt_' + ex.key) || '';
+      const aim     = computeAim(dateVal);
+      const nextVal = saved ? computeNext(saved, ex.inc, ex.unit) : '';
+      html += `
+        <div class="t-ex-card">
+          <div class="t-ex-name">${ex.name}</div>
+          <div class="t-ex-inc">${incLabel(ex)}</div>
+          <div class="t-ex-controls">
+            <div>
+              <div class="t-label">Current</div>
+              <input class="t-input" id="i-${ex.key}" type="number" inputmode="decimal"
+                placeholder="${ex.unit === 'rep' ? 'reps' : 'lbs'}" value="${saved}"
+                oninput="liveNext('${ex.key}',${ex.inc},'${ex.unit}')">
+            </div>
+            <div>
+              <div class="t-label">Next target</div>
+              <div class="t-next-box">
+                <div class="t-next-val ${nextVal ? '' : 'empty'}" id="n-${ex.key}">${nextVal || '—'}</div>
+              </div>
+            </div>
+            <button class="save-btn" onclick="saveWeight('${ex.key}',${ex.inc},'${ex.unit}')" aria-label="Save">✓</button>
+          </div>
+          <div class="t-date-row">
+            <span class="t-date-label">Last increased:</span>
+            <input class="date-input" type="date" id="d-${ex.key}" value="${dateVal}" onchange="saveDate('${ex.key}')">
+            <span class="aim-badge ${aim.cls}" id="aim-${ex.key}">${aim.text}</span>
+          </div>
+        </div>`;
+    });
+    html += `<div class="progress-note">Increase when you complete all sets and reps with good form for 2 sessions in a row.</div>`;
+    sec.innerHTML = html;
+    container.appendChild(sec);
+  });
+}
+
+function liveNext(key, inc, unit) {
+  const val = document.getElementById('i-' + key).value;
+  const el  = document.getElementById('n-' + key);
+  const next = computeNext(val, inc, unit);
+  el.textContent = next || '—';
+  el.className = 't-next-val' + (next ? '' : ' empty');
+}
+
+function saveWeight(key, inc, unit) {
+  const val = document.getElementById('i-' + key).value;
+  if (!val) return;
+  localStorage.setItem('wt_' + key, val);
+  const badge = document.getElementById('w-' + key);
+  if (badge) { badge.textContent = val + (unit === 'rep' ? ' reps' : ' lbs'); badge.className = 'wt-badge'; }
+  const next = computeNext(val, inc, unit);
+  const nel  = document.getElementById('n-' + key);
+  if (nel) { nel.textContent = next || '—'; nel.className = 't-next-val' + (next ? '' : ' empty'); }
+  showToast('Saved ✓');
+}
+
+function saveDate(key) {
+  const val = document.getElementById('d-' + key).value;
+  localStorage.setItem('dt_' + key, val);
+  const aim = computeAim(val);
+  const el  = document.getElementById('aim-' + key);
+  if (el) { el.textContent = aim.text; el.className = 'aim-badge ' + aim.cls; }
+  showToast('Date saved ✓');
+}
+
+function clearAll() {
+  if (!confirm('Reset everything? This cannot be undone.')) return;
+  EXERCISES.forEach(s => s.items.forEach(ex => {
+    localStorage.removeItem('wt_' + ex.key);
+    localStorage.removeItem('dt_' + ex.key);
+    const b = document.getElementById('w-' + ex.key);
+    if (b) { b.textContent = '—'; b.className = 'wt-badge empty'; }
+  }));
+  buildTracker();
+  showToast('All data cleared');
+}
+
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function loadRoutineBadges() {
+  EXERCISES.forEach(s => s.items.forEach(ex => {
+    const val = localStorage.getItem('wt_' + ex.key);
+    if (!val) return;
+    const b = document.getElementById('w-' + ex.key);
+    if (b) { b.textContent = val + (ex.unit === 'rep' ? ' reps' : ' lbs'); b.className = 'wt-badge'; }
+  }));
+}
+
+buildTracker();
+loadRoutineBadges();
+</script>
+</body>
+</html>
